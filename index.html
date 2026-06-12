@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOYU 沫屿口腔 | 微泡慕斯牙膏 · 新品首发</title>
+  <meta name="description" content="MOYU 沫屿口腔全新微泡慕斯牙膏，一按之间，泡沫先行。" />
+  <style>
+    :root {
+      --brand: #1aa3a3;
+      --brand-dark: #0e7d7d;
+      --brand-light: #e6f6f6;
+      --ink: #1f2d2d;
+      --gray: #6b7c7c;
+      --line: #e8eeee;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== 顶部导航 ===== */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px;
+    }
+    .logo { display: flex; align-items: baseline; gap: 8px; }
+    .logo .mark {
+      font-size: 20px; font-weight: 900; letter-spacing: 2px; color: var(--brand);
+    }
+    .logo .sub { font-size: 12px; color: var(--gray); letter-spacing: 3px; }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; color: #445; }
+    .nav-links a:hover { color: var(--brand); }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(180deg, var(--brand-light) 0%, #ffffff 100%);
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: flex; align-items: center; gap: 40px;
+      padding: 64px 24px 56px;
+    }
+    .hero-copy { flex: 1 1 50%; }
+    .badge {
+      display: inline-block; font-size: 12px; letter-spacing: 4px;
+      color: var(--brand-dark); background: #fff;
+      border: 1px solid var(--brand); border-radius: 999px;
+      padding: 4px 16px; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: 44px; font-weight: 900; letter-spacing: 2px; line-height: 1.3;
+    }
+    .hero .slogan {
+      margin-top: 12px; font-size: 18px; color: var(--gray); letter-spacing: 2px;
+    }
+    .hero .desc {
+      margin-top: 20px; font-size: 15px; color: #4a5a5a; max-width: 440px;
+    }
+    .hero-cta { margin-top: 28px; display: flex; gap: 14px; }
+    .btn {
+      display: inline-block; padding: 12px 30px; border-radius: 999px;
+      font-size: 15px; font-weight: 600; letter-spacing: 1px;
+      transition: opacity .2s;
+    }
+    .btn:hover { opacity: .85; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-ghost { border: 1.5px solid var(--brand); color: var(--brand-dark); }
+    .hero-figure { flex: 1 1 44%; text-align: center; }
+    .hero-figure img {
+      margin: 0 auto; border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(14,125,125,.18);
+    }
+    @media (max-width: 800px) {
+      .hero-inner { flex-direction: column-reverse; padding: 40px 24px; gap: 28px; }
+      .hero h1 { font-size: 32px; }
+      .hero-copy { text-align: center; }
+      .hero .desc { margin-left: auto; margin-right: auto; }
+      .hero-cta { justify-content: center; }
+    }
+
+    /* ===== 通用区块 ===== */
+    .section { max-width: 1080px; margin: 0 auto; padding: 72px 24px; }
+    .section-head { text-align: center; margin-bottom: 48px; }
+    .section-head .eyebrow {
+      font-size: 12px; letter-spacing: 5px; color: var(--brand); font-weight: 700;
+    }
+    .section-head h2 {
+      margin-top: 10px; font-size: 30px; font-weight: 800; letter-spacing: 2px;
+    }
+    .section-head .sub { margin-top: 10px; font-size: 14px; color: var(--gray); }
+    @media (max-width: 640px) {
+      .section { padding: 52px 20px; }
+      .section-head h2 { font-size: 24px; }
+    }
+
+    /* ===== 卖点三栏 ===== */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 800px) { .features { grid-template-columns: 1fr; } }
+    .feature {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px;
+      padding: 34px 28px; transition: box-shadow .25s, transform .25s;
+    }
+    .feature:hover { box-shadow: 0 16px 40px rgba(14,125,125,.10); transform: translateY(-4px); }
+    .feature .num {
+      font-size: 13px; font-weight: 800; color: var(--brand); letter-spacing: 3px;
+    }
+    .feature h3 { margin-top: 10px; font-size: 19px; font-weight: 800; }
+    .feature p { margin-top: 10px; font-size: 14px; color: var(--gray); }
+
+    /* ===== 使用步骤 ===== */
+    .steps-wrap { background: var(--brand-light); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }
+    .step { text-align: center; padding: 10px 16px; }
+    .step .ball {
+      width: 52px; height: 52px; line-height: 52px; margin: 0 auto;
+      background: var(--brand); color: #fff; border-radius: 50%;
+      font-size: 20px; font-weight: 800;
+    }
+    .step h3 { margin-top: 16px; font-size: 18px; font-weight: 800; letter-spacing: 2px; }
+    .step p { margin-top: 8px; font-size: 14px; color: #4a5a5a; }
+
+    /* ===== 产品信息表 ===== */
+    .spec-table {
+      max-width: 640px; margin: 0 auto;
+      border-top: 1px solid var(--line);
+    }
+    .spec-row {
+      display: flex; padding: 14px 6px;
+      border-bottom: 1px solid var(--line); font-size: 15px;
+    }
+    .spec-row .k { width: 120px; color: var(--gray); flex-shrink: 0; }
+    .spec-row .v { color: var(--ink); }
+
+    /* ===== 品牌理念 ===== */
+    .about {
+      text-align: center; max-width: 680px; margin: 0 auto;
+    }
+    .about p { font-size: 15px; color: #4a5a5a; margin-top: 14px; }
+
+    /* ===== 页脚 ===== */
+    footer {
+      background: #102a2a; color: #9fc4c4; padding: 44px 24px 36px;
+      text-align: center; font-size: 13px;
+    }
+    footer .f-logo { font-size: 18px; font-weight: 900; letter-spacing: 3px; color: #fff; }
+    footer .f-slogan { margin-top: 6px; letter-spacing: 2px; }
+    footer .f-note { margin-top: 22px; font-size: 11px; color: #5f8888; line-height: 1.7; }
+    .back-tip {
+      background: var(--brand); color: #fff; text-align: center;
+      padding: 12px 20px; font-size: 14px; letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航 -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#top">
+        <span class="mark">MOYU 沫屿</span>
+        <span class="sub">ORAL CARE</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">产品特点</a>
+        <a href="#steps">使用方法</a>
+        <a href="#spec">产品信息</a>
+        <a href="#about">品牌理念</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="badge">新 品 首 发</span>
+        <h1>微泡慕斯牙膏</h1>
+        <div class="slogan">一按之间，泡沫先行</div>
+        <p class="desc">
+          挤牙膏的方式，三十年没变过。这一次，我们把牙膏做成了慕斯——
+          出膏即泡沫，绵密细腻，温和高效，重新定义每天两次的清洁仪式。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#features">了解新品</a>
+          <a class="btn btn-ghost" href="#spec">产品信息</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <img src="product.png" alt="微泡慕斯牙膏产品图" />
+      </div>
+    </div>
+  </header>
+
+  <!-- 产品特点 -->
+  <section class="section" id="features">
+    <div class="section-head">
+      <div class="eyebrow">FEATURES</div>
+      <h2>为什么是慕斯</h2>
+      <div class="sub">三个细节，让刷牙这件小事变得更轻盈</div>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="num">01</div>
+        <h3>微泡慕斯配方</h3>
+        <p>出膏即泡沫。每一泵都是绵密细腻的慕斯质地，无需反复揉搓起泡，刷牙开始的瞬间，微泡已快速深入齿缝与牙龈沟，温和不刺激。</p>
+      </div>
+      <div class="feature">
+        <div class="num">02</div>
+        <h3>按压式泵头设计</h3>
+        <p>告别拧盖、挤压、刮管底。直立瓶身配合定量泵头，单手轻按即可取用，每次用量稳定，台面不再留下牙膏渍。</p>
+      </div>
+      <div class="feature">
+        <div class="num">03</div>
+        <h3>零学习成本</h3>
+        <p>不改变任何刷牙习惯——依然是您熟悉的牙刷和两分钟，改变的只是入口那一刻：更绵密、更温和、更高效的清洁体验。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用步骤 -->
+  <div class="steps-wrap" id="steps">
+    <section class="section">
+      <div class="section-head">
+        <div class="eyebrow">HOW TO USE</div>
+        <h2>三步开启慕斯刷牙</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="ball">1</div>
+          <h3>按</h3>
+          <p>轻按泵头，取一泵慕斯于刷头</p>
+        </div>
+        <div class="step">
+          <div class="ball">2</div>
+          <h3>刷</h3>
+          <p>照常刷牙两分钟，微泡深入齿缝</p>
+        </div>
+        <div class="step">
+          <div class="ball">3</div>
+          <h3>漱</h3>
+          <p>清水漱口，口腔清爽焕新</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 产品信息 -->
+  <section class="section" id="spec">
+    <div class="section-head">
+      <div class="eyebrow">SPECIFICATIONS</div>
+      <h2>产品信息</h2>
+    </div>
+    <div class="spec-table">
+      <div class="spec-row"><span class="k">品名</span><span class="v">微泡慕斯牙膏</span></div>
+      <div class="spec-row"><span class="k">质地</span><span class="v">慕斯泡沫</span></div>
+      <div class="spec-row"><span class="k">净含量</span><span class="v">150ml / 瓶（约 90 次按压）</span></div>
+      <div class="spec-row"><span class="k">香型</span><span class="v">樱花蜜桃</span></div>
+      <div class="spec-row"><span class="k">使用方式</span><span class="v">搭配牙刷，早晚各一次</span></div>
+      <div class="spec-row"><span class="k">上市时间</span><span class="v">即将上市</span></div>
+    </div>
+  </section>
+
+  <!-- 品牌理念 -->
+  <div class="steps-wrap" id="about">
+    <section class="section">
+      <div class="section-head" style="margin-bottom:18px;">
+        <div class="eyebrow">ABOUT MOYU</div>
+        <h2>关于沫屿</h2>
+      </div>
+      <div class="about">
+        <p>MOYU 沫屿口腔，专注于以更轻盈的方式守护每一次微笑。</p>
+        <p>我们相信，好的口腔护理不在于复杂的步骤，而在于把日常的小事做得更舒适、更细致。让每一次刷牙，都轻盈一点。</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 返回问卷提示 -->
+  <div class="back-tip">请浏览完以上产品介绍后，返回问卷继续作答</div>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="f-logo">MOYU · 沫屿口腔</div>
+    <div class="f-slogan">让每一次刷牙，都轻盈一点</div>
+    <div class="f-note">
+      本页面为新品概念预告，产品详情以正式上市信息为准。<br />
+      © 2026 MOYU Oral Care Laboratory
+    </div>
+  </footer>
+
+</body>
+</html>
